@@ -1,0 +1,69 @@
+# Developer Scripted API
+
+This documents APIs developers can use when writing new components for Exhibit 3.0 Scripted.
+
+## Registry
+
+The Exhibit Registry keeps track of all loaded components in a centralized place.
+
+_in progress_
+
+## Exporters
+
+An Exhibit Exporter can take the existing selection of items and write in the desired output format.  New exporters should register with a particular MIME-type and provide a label for the exporter, along with at least three methods: `wrap`, to wrap the entire output (e.g., RDF/XML needs the entire graph to be wrapped in an `RDF` tag), `wrapOne`, to wrap one item in the output (e.g., comma-separated values should end with a newline `\n`), and `exportOne`, to reformulate data associated with one item out of the database and format it (e.g., tab-separated values being queried and placed in the correct tab-separated order).
+
+### Constructor
+
+```
+Exhibit.Exporter(mimeType, label, wrap, wrapOne, exportOne, [exportMany], [register])
+```
+`exportMany` is by default composed of `wrap`, `wrapOne`, and `exportOne` but can be overridden if the method of doing so should not rely on those three methods.
+
+`wrap` should be a `function(string, database, [extra])` where the content, database, and any extra arguments in an array returning a properly formatted string.
+
+`wrapOne` should be a `function(string, isFirst, isLast)` taking one item's content and two booleans for whether it's the first or last item in the set returning a properly formatted string.
+
+`exportOne` should be a `function(itemID, database, [extra])` taking one item's identifier and its containing database, and any extra arguments in an array returning a properly formatted string.
+
+`exportMany`, if provided, should be a `function(set, database, [extra])` taking an Exhibit.Set of identifiers, their containing database, and any extra arguments in an array returning the entire properly formatted content.
+
+The constructor automatically registers the exporter with the Exhibit Registry unless `register` is false.
+
+### Example
+
+```
+var tsvWrap = function(contents, database) {
+    return contents;
+};
+var tsvWrapOne = function(contents, first, last) {
+    return contents + "\n";
+};
+var tsvExportOne = function(itemID, database) {
+    // query database into item
+    var vals = [];
+    for (prop in item) {
+        if (item.hasOwnProperty(prop)) {
+            vals.push(item[prop]);
+        }
+    }
+    return vals.join("\t");
+};
+My.Exporters.TSV = Exhibit.Exporter('text/tab-separated-values', 'Tab Separated Values Exporter',
+    tsvWrap, tsvWrapOne, tsvExportOne);
+```
+
+## Importers
+
+An Exhibit Importer processes data and feeds it into a database.
+
+### Constructor
+
+```
+Exhibit.Importer(mimeType, label, type, process)
+```
+
+Where type makes it an XHR or Babel or JSONP-based fetch.
+
+`process` should be a `function(content)` returning a hash appropriate for the `Exhibit.Database.loadData` method.
+
+_in progress_
