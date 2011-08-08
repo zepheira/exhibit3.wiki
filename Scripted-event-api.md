@@ -1,0 +1,53 @@
+Events are the best way to hook into Exhibit.
+
+## Initialization 
+
+All events are triggered on the document element.
+
+`registerLocalization.exhibit` is triggered when enough of the system has loaded that it can deal with loading locales.  Exhibit listens to itself for this, but it is likely a low usage event.
+
+`registerLocales.exhibit` is triggered when the system is ready for locales to be registered (to tell the system they exist, loading is reserved for locales that match the user environment).  Locale loading (after registering) must complete before Exhibit can be run.  Exhibit listens to itself for this, but it is likely a low usage event.
+
+`beforeLocalesRegistered.exhibit` is triggered by Exhibit's manifest of locales (`locales/manifest.js`) before registering any locales.  Hooking to this should provide sufficient time to register your own locale.  Exhibit does not listen for this at all.
+
+`localesRegistered.exhibit` is triggered by Exhibit's manifest of locales after all have been registered.  Exhibit listens to itself for this to move to the locale loading phase.
+
+`localeSet.exhibit` is triggered when the most appropriate locale has been chosen, but not loaded.  Exhibit does not listen to itself for this.
+
+`localeLoaded.exhibit` is triggered after the scripts defining a locale have been loaded (e.g., all have been fetched from the network).  Likely a low usage event.  Exhibit listens to itself for this.
+
+`scriptsLoaded.exhibit` is triggered after `localeLoaded.exhibit` is fired, clearing the way to start running Exhibit.  Exhibit listens to itself for this.
+
+`registerComponents.exhibit` is triggered to register importers and exporters (_so far_) with the system.  Adding importers and exporters to the system should be done by listening for their specific events.  Exhibit listens to itself for this.
+
+`registerExporters.exhibit` is triggered during component registration to register exporters.  Add an exporter by listening for this event on document.  Exhibit listens to itself for this when registering its own native exporters.
+
+`registerImporters.exhibit` is triggered during component registration to register exporters.  Add an importer by listening for this event on document.  Exhibit listens to itself for this when registering its own native exporters.
+
+## Collections
+
+All events are triggered on the document object, but this may change.  They make more sense being on the collection item.
+
+`onItemsChanged.exhibit`
+
+`onRootItemsChanged.exhibit`
+
+## Database
+
+All events are triggered on the document object.
+
+`onBeforeLoadingTypes.exhibit`
+
+`onAfterLoadingTypes.exhibit`
+
+`onBeforeLoadingProperties.exhibit`
+
+`onAfterLoadingProperties.exhibit`
+
+`onBeforeLoadingItems.exhibit`
+
+`onAfterLoadingItems.exhibit`
+
+`onBeforeRemovingAllStatements.exhibit`
+
+`onAfterRemovingAllStatements.exhibit`
