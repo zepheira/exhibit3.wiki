@@ -10,9 +10,9 @@ All events are triggered on the document element.
 
 `beforeLocalesRegistered.exhibit` is triggered by Exhibit's manifest of locales (`locales/manifest.js`) before registering any locales.  Hooking to this should provide sufficient time to register your own locale.  Exhibit does not listen for this at all.
 
-`localesRegistered.exhibit` is triggered by Exhibit's manifest of locales after all have been registered.  Exhibit listens to itself for this to move to the locale loading phase.
+`localesRegistered.exhibit` is triggered by Exhibit's manifest of locales after all have been registered.  Exhibit listens to itself for this to move to the locale selection phase.
 
-`localeSet.exhibit` is triggered when the most appropriate locale has been chosen, but not loaded.  Exhibit does not listen to itself for this.
+`localeSet.exhibit` is triggered when the most appropriate locale has been chosen, but not loaded.  Exhibit listens for this to move into the locale loading phase.
 
 `localeLoaded.exhibit` is triggered after the scripts defining a locale have been loaded (e.g., all have been fetched from the network).  Likely a low usage event.  Exhibit listens to itself for this.
 
