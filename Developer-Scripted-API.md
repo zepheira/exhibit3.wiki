@@ -15,8 +15,11 @@ An Exhibit Exporter can take the existing selection of items and write in the de
 ### Constructor
 
 ```
-Exhibit.Exporter(mimeType, label, wrap, wrapOne, exportOne, [exportMany], [register])
+Exhibit.Exporter(key, label, wrap, wrapOne, exportOne, [exportMany])
 ```
+
+`type` can be any identifier; the MIME-type, when available, is a good choice.
+
 `exportMany` is by default composed of `wrap`, `wrapOne`, and `exportOne` but can be overridden if the method of doing so should not rely on those three methods.
 
 `wrap` should be a `function(string, database, [extra])` where the content, database, and any extra arguments in an array returning a properly formatted string.
@@ -27,7 +30,7 @@ Exhibit.Exporter(mimeType, label, wrap, wrapOne, exportOne, [exportMany], [regis
 
 `exportMany`, if provided, should be a `function(set, database, [extra])` taking an Exhibit.Set of identifiers, their containing database, and any extra arguments in an array returning the entire properly formatted content.
 
-The constructor automatically registers the exporter with the Exhibit Registry unless `register` is false.
+The constructor automatically registers the exporter with the Exhibit Registry.
 
 ### Example
 
@@ -54,16 +57,14 @@ My.Exporters.TSV = Exhibit.Exporter('text/tab-separated-values', 'Tab Separated 
 
 ## Importers
 
-An Exhibit Importer processes data and feeds it into a database.
+An Exhibit Importer processes data and passes back an object appropriate for loading into the database.
 
 ### Constructor
 
 ```
-Exhibit.Importer(mimeType, label, type, process)
+Exhibit.Importer(mimeType, loadType, process)
 ```
 
-Where type makes it an XHR or Babel or JSONP-based fetch.
+Where `loadType` is one of `get`, `jsonp`, or `babel`.  The `get` option will perform a basic XHR GET for a plain text document.
 
-`process` should be a `function(content)` returning a hash appropriate for the `Exhibit.Database.loadData` method.
-
-_in progress_
+`process` should be a `function(string)` returning an object appropriate for the `Exhibit.Database.loadData` method.
