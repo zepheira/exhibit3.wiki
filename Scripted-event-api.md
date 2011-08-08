@@ -1,6 +1,6 @@
 Events are the best way to hook into Exhibit.
 
-## Initialization 
+## Locales 
 
 All events are triggered on the document element.
 
@@ -15,6 +15,10 @@ All events are triggered on the document element.
 `localeSet.exhibit` is triggered when the most appropriate locale has been chosen, but not loaded.  Exhibit listens for this to move into the locale loading phase.
 
 `localeLoaded.exhibit` is triggered after the scripts defining a locale have been loaded (e.g., all have been fetched from the network).  Likely a low usage event.  Exhibit listens to itself for this.
+
+## Pre-initialization
+
+All events are on the document object.
 
 `scriptsLoaded.exhibit` is triggered after `localeLoaded.exhibit` is fired, clearing the way to start running Exhibit.  Exhibit listens to itself for this.
 
