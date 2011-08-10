@@ -28,6 +28,14 @@ All events are on the document object.
 
 `registerImporters.exhibit` is triggered during component registration to register exporters.  Add an importer by listening for this event on document.  Exhibit listens to itself for this when registering its own native exporters.
 
+## UI
+
+`cancelAllModeless.exhibit` is triggered on document to close all modeless dialogs.
+
+`cancelModeless.exhibit` is triggered when a document.body click is recorded and found to not be within the bounds of a modeless dialog, which will close that dialog.  Handlers bound to this event should unbind themselves as they conclude their handling phase.
+
+A modal dialog will bind a handler to all clicks on the document.body to prevent their firing anything on any other element, unbinding when the dialog is closed.  _Note to self, cancelModeless.exhibit should still fire._
+
 ## Collections
 
 All events are triggered on the document object, but this may change.  They make more sense being on the collection item.
