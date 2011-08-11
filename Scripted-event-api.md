@@ -1,4 +1,4 @@
-Events are the best way to hook into Exhibit.
+Events are the best way to hook into Exhibit.  Events are based on jQuery, so you should be loading jQuery and assuming it exists when you write code bound to the hooks.  Exhibit won't load jQuery if it's already detected in the page.
 
 ## Locales 
 
