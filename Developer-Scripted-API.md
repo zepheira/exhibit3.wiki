@@ -68,3 +68,39 @@ Exhibit.Importer(mimeType, loadType, process)
 Where `loadType` is one of `get`, `jsonp`, or `babel`.  The `get` option will perform a basic XHR GET for a plain text document.
 
 `process` should be a `function(string)` returning an object appropriate for the `Exhibit.Database.loadData` method.
+
+## Facets
+
+An Exhibit Facet restricts the viewable data set to only those items matching the facet expression and those viable values.  Facets are duck-typed and should provide the following methods:
+
+* `create(configuration, containerElmt, uiContext)` returns Exhibit.Facet
+* `createFromDOM(configElmt, containerElmt, uiContext)` returns Exhibit.Facet
+* `configure(facet, configuration)`
+* `dispose()`
+* `hasRestrictions()` returns boolean
+* `clearAllRestrictions()` returns Object
+* `applyRestrictions(restrictions)`
+* `setSelection(value, selected)`
+* `setSelectMissing(selected)`
+* `restrict(items)` returns Exhibit.Set
+* `update(items)`
+* `onUncollapse()`
+* `initializeUI()`
+* `filter(value, label, selectOnly)`
+
+## Formatters
+
+A formatter takes in a specific type of value and converts it to a string form appropriate for user viewing.
+
+* `format(value, appender)` - The value is formatted and passed to appender, which manages coercing the formatted string into an output form.
+* `formatText(value)` returning string
+
+or
+
+* `formatList(values, count, valueType, appender)` - Takes an Exhibit.Set of values and, depending on the valueType, passes them to the appender.
+
+## Views
+
+## Coders
+
+## Widgets
