@@ -117,3 +117,9 @@ An Exhibit Coder takes values and assigns them representations in a view (e.g., 
 Additionally, depending on what the coder codes for, there are get{Others,Missing,Mixed}[Coding] methods.
 
 ## Widgets
+
+An Exhibit Widget is a UI element on the page that is run off of the Exhibit templating language.  There is little that widgets share in common.
+
+* `create(configuration, containerElmt, uiContext)`
+* `initializeUI()`
+* `dispose()`
