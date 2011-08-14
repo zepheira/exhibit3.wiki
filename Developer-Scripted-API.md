@@ -103,4 +103,17 @@ or
 
 ## Coders
 
+An Exhibit Coder takes values and assigns them representations in a view (e.g., a color in a map).
+
+* `create(configuration, uiContext)`
+* `createFromDOM(configElmt, uiContext)`
+* `dispose()`
+* `translate(key, flags)` returns - Whatever the mapping, the coder returns the appropriate one for the value.
+* `translateSet(keys, flags)` returns - Whatever the mapping, the coder returns the appropriate one given all the values are colocated (e.g., several items at one point on a map).
+* `getOthersLabel()` returning a string
+* `getMissingLabel()` returning a string
+* `getMixedLabel()` returning a string
+
+Additionally, depending on what the coder codes for, there are get{Others,Missing,Mixed}[Coding] methods.
+
 ## Widgets
