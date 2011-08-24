@@ -32,9 +32,13 @@ The `View Panel` provides UI and functions for selecting a `View`.  Internally, 
 
 ## Views
 
+## Lens Registry
+
 ## Lenses
 
 ## Coordinators
+
+The `Coordinator` is associated with a `UI Context` and helps tie view interaction together.  There is likely little need to implement the `Coordinator` or use its API.
 
 ## Coders
 
@@ -42,7 +46,9 @@ The `View Panel` provides UI and functions for selecting a `View`.  Internally, 
 
 ## Formatters
 
-`Formatter`s take in something from the database, perhaps a set, an item, or a value, and put out a string according to the type of value being passed in.
+`Formatter`s take in something from the database, perhaps a set, an item, or a value, and put out a string according to the type of value being passed in.  A `Formatter` operates within a `UI Context`, and the `UI Context` provides settings for format values and syntax.  Familiarity with `UI Context` settings is needed to format consistently and according to the author's use.
+
+Otherwise, the `Formatter`s provides two methods, `formatText` to take a value, which can have any type, and turn it into an appropriately formatted string, and `format`, which helps put the resulting string back into the DOM for display.
 
 ## Widgets
  
