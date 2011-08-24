@@ -4,29 +4,31 @@ The following describes each major component in Exhibit and how they tie togethe
 
 ## DOM based creation
 
-Two methods for creating every component are required, either from the DOM or from JS objects.  The JS object methods are fairly theoretical and are not used within Exhibit itself, but if you need to write an extension that doesn't or can't make its components DOM based, there is a way.  Do note, however, that many components use jQuery events to bind and trigger with, and jQuery requires the DOM to do so.
+Two methods for creating every component are required, either from the DOM `createFromDOM` or from JS objects `create`.  The JS object methods are a bit theoretical and are not used within Exhibit itself, but if you need to write an extension that doesn't or can't make its components DOM based, there is a way.  Do note, however, that many components use jQuery events to bind and trigger with, and jQuery requires the DOM to do so, and several components have a member variable that is its corresponding DOM Element.
+
+To keep from leaking memory, all components associated with the UI also have a `dispose` method.
 
 ## Collections
 
-Collections sit atop the database as a defined subset of items from within the database.  There is likely no need to know about implementing a collection, but its exposed API is extremely important for any other component.  Collections can mask much of the database operation but familiarity with the DB API is still necessary for writing collection-based extensions.  Facets and views and some widgets require collection knowledge.
+`Collection`s sit atop the database as a defined subset of items from within the database.  There is likely no need to know about implementing a `Collection`, but its exposed API is extremely important for almost any other component.  `Collection`s can mask much of the database operation but familiarity with the database API is still necessary for writing `Collection`-based extensions.  `Facet`s and `View`s and some `Widget`s require knowledge of the `Collection` API.
 
-## UI
+## UI / UI Context
 
 ## Facets
 
-Exhibit Facets are primarily associated with Collections and UI.  They can make use of a Facet Cache to pregenerate an index evaluating the facet expression against the collection in the database.  This masks the need to know much about the database API, though some, usually dealing with object retrieval for a subject-property, is needed.   A Facet builds its own UI, interprets UI interaction for UI changes, interprets interaction for building facet restrictions, notifies its collection of any changes, and listens to the collection for any changes there.  In this sense, facets are inextricably tied to collections; in fact, a collection can act as a facet for another collection.
+Exhibit `Facet`s are primarily associated with `Collection`s and `UI Context`.  They can make use of a `FacetUtilities.Cache` to generate an index evaluating the facet expression against the `Collection` in the `Database`.  This masks the need to know much about the `Database` API, though some methods, usually dealing with object retrieval for a subject-property, is needed.   A `Facet` builds its own UI, interprets UI interaction for UI changes, interprets interaction for building facet restrictions, notifies its `Collection` of any changes, and listens to the `Collection` for any changes there.  In this sense, `Facet`s are inextricably tied to `Collection`s; in fact, a `Collection` can act as a `Facet` for another Collection`.
 
-They implement four main methods for modifying the view: hasRestrictions, applyRestrictions, restrict, and clearAllRestrictions.  They implement one main method for taking instruction from the collection: update.
+They implement four main methods for modifying the current `View`: `hasRestrictions`, `applyRestrictions`, `restrict`, and `clearAllRestrictions`.  They implement one main method for taking instruction from the `Collection`: `update`.
 
-Collections and facets communicate in terms of Sets.  The collection begins with an initial set of items, and the facet begins with an initial set of valid values and a default set of selected values, empty by default, where applicable (search, eg, does not fit this paradigm). Changes to the facet add or remove from its selected value set, including the special case of missing values.  The facet can answer for which items match its own restriction, passing the Set of matching items back to the collection.  The collection takes all facet responses, then passes the Set of all matched items to all restrictions back to each facet, which update their UI accordingly.
+`Collection`s and `Facet`s communicate in terms of `Set`s.  The `Collection` is initialized with a `Set` of `Database` items, and the `Facet` begins with an initial `Set` of valid values and a default `Set` of selected values (empty by default) where applicable - search, e.g., does not fit this paradigm. Changes to the `Facet` add or remove from its selected value `Set`, including the special case of missing values.  The `Facet` can answer for which items match its own restrictions, passing the `Set` of matching items back to the `Collection`.  The `Collection` takes all facet responses, then passes the `Set` of all matched items to all restrictions back to each `Facet`, which update their UI accordingly.
 
-Facets do state-changing actions through the History module to enable undo and redo features.  UI should register interactions through jQuery to capture actions and pass them through.
+`Facet`s do state-changing actions through the `History` module to enable undo and redo features.  UI should register interactions through jQuery to capture actions and pass them through.
 
-There are some helper functions, especially Facet Utilities, but because facets can range so widely - the ListFacet, TextSearchFacet, range-based facets - much of the heavy lifting must be written into the facet implementation.
+There are some helper functions, especially those in `FacetUtilities`, which help build the UI and maintain a values cache, but because `Facet`s can range so widely in operating axes, much of the heavy lifting must be written into each `Facet` implementation.
 
 ## View Panel
 
-The view panel provides UI for selecting a view.  It is associated with a collection.  There is likely little need to implement the view panel, and its one method of interaction is to switchView based on the index of the view.
+The `View Panel` provides UI and functions for selecting a `View`.  Internally, it is responsible for constructing a view along with its own UI.  There is likely little need to implement the `View Panel`, and its one method of interaction is to selectView based on the index of the `View`.
 
 ## Views
 
@@ -36,12 +38,12 @@ The view panel provides UI for selecting a view.  It is associated with a collec
 
 ## Coders
 
-Coders bin object values according to their schema, providing users a potentially helpful visual classification for related items.  Color, size, and icon are provided by default.
+`Coder`s bin object values according to the `Coder`'s schema, providing users a potentially helpful visual classification for related items.  Color, size, and icon are provided by default.  The `Coder` basically stands alone, its chief function to `translate` a value into the appropriate matching bin.  Some knowledge of `Set`s is required to `translateSet`s of values.
 
 ## Formatters
 
-Formatters take in something from the database, perhaps a set, an item, or a value, and put out a string according to the type of value being passed in.
+`Formatter`s take in something from the database, perhaps a set, an item, or a value, and put out a string according to the type of value being passed in.
 
 ## Widgets
  
-Widgets are a miscellaneous category having little in common other than placing something in or modifying the UI.  They may be associated with a collection, like the CollectionSummaryWidget, or the Scissors, or they may not have anything to do with data at all, like the logo widget.  All of the UI generation, interaction, and any functional heavy lifting will be the responsibility of the widget, though there are UI helpers and probably functional helpers depending on its use.
+`Widget`s are a miscellaneous category having little in common other than placing something in or modifying the UI.  They may be associated with a `Collection`, like the Collection Summary Widget, or they may not have anything to do with data at all, like the Logo Widget.  All of the UI generation, interaction, and any functional heavy lifting will be the responsibility of the `Widget`, though there are UI helpers and probably functional helpers available depending on its use.
