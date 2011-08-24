@@ -14,6 +14,8 @@ To keep from leaking memory, all components associated with the UI also have a `
 
 ## UI / UI Context
 
+The `UI Context` ties together `Collection`s, `Formatter`s, and `Lens`es.  There can and probably will be several `UI Context`s in an Exhibit, with one root `UI Context` that other child `UI Context`s point to.  Most components will create their own `UI Context` in the course of being initialized, also pointing to the parent `UI Context`.  This is predominantly a way to properly nest UI / DOM elements within a `Collection`, which isn't itself a graphical component or a DOM container element.  Most methods concerning components will contain an argument of type `UI Context` so the method can apply correctly based on the `UI Context`'s settings.
+
 ## Facets
 
 Exhibit `Facet`s are primarily associated with `Collection`s and `UI Context`.  They can make use of a `FacetUtilities.Cache` to generate an index evaluating the facet expression against the `Collection` in the `Database`.  This masks the need to know much about the `Database` API, though some methods, usually dealing with object retrieval for a subject-property, is needed.   A `Facet` builds its own UI, interprets UI interaction for UI changes, interprets interaction for building facet restrictions, notifies its `Collection` of any changes, and listens to the `Collection` for any changes there.  In this sense, `Facet`s are inextricably tied to `Collection`s; in fact, a `Collection` can act as a `Facet` for another Collection`.
