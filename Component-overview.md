@@ -32,13 +32,11 @@ The `View Panel` provides UI and functions for selecting a `View`.  Internally, 
 
 ## Views
 
-A `View` displays a `Collection` to the user through the UI, having various settings that can be built up into parsers and accessors with help from the `SettingsUtilities`.  The `View` builds its own UI with some templating help.  It should have an instance of a `Lens Registry` to keep track of any `Lens`es defined within the `View`.
+A `View` displays a `Collection` to the user through the UI.  A `View` should ideally having various authoring settings that can be fed to the `SettingsUtilities` to build up into parsers and accessors.  The `View` builds its own UI with some templating help.  It should have an instance of a `Lens Registry` to keep track of any `Lens`es defined within the `View`.
 
-Some `View`s operate on an ordering paradigm, for which there is an `Ordered View Frame` to assist, which does the ordering and provides UI for changing the ordering and pagination, if enabled.  The `Ordered View Frame` requires keeping track of state through the `History` module.
+Some `View`s operate on a paradigm of ab ordered list of items, for which there is an `Ordered View Frame` to assist, which does the ordering and provides UI for changing the ordering and pagination, if enabled.  The `Ordered View Frame` requires keeping track of state through the `History` module.  Some `Views` may benefit by displaying `View`-oriented `Widget`s like the `Toolbox`, for exporting to data.
 
-Building a new ordered `View` requires knowledge of the `Ordered View Frame` API and the templating library.  If the `View` gets away from the `Ordered View Frame` API and can't use it, knowledge of `Collection`s, `Lens` creation, `Formatters`, `Set`s, and the `Database` are all required.
-
-A `View` may also have sub-`Widget`s associated with its display.
+Building a new ordered `View` requires knowledge of the `Ordered View Frame` API and the templating library.  If the `View` gets away from the `Ordered View Frame` API and can't use it, knowledge of `Collection`s, `Lens` creation, `Formatters`, `Set`s, `History`, and the `Database`, are all required.  Since the `View` brings everything together, creating a `View` requires knowledge of almost everything in Exhibit.
 
 ## Lens Registry
 
