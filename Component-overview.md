@@ -32,9 +32,17 @@ The `View Panel` provides UI and functions for selecting a `View`.  Internally, 
 
 ## Views
 
+A `View` displays a `Collection` to the user through the UI, having various settings that can be built up into parsers and accessors with help from the `SettingsUtilities`.  The `View` builds its own UI with some templating help.  It should have an instance of a `Lens Registry` to keep track of any `Lens`es defined within the `View`.
+
+Some `View`s operate on an ordering paradigm, for which there is an `Ordered View Frame` to assist, which does the ordering and provides UI for changing the ordering and pagination, if enabled.  The `Ordered View Frame` requires keeping track of state through the `History` module.
+
+Building a new ordered `View` requires knowledge of the `Ordered View Frame` API and the templating library.  If the `View` gets away from the `Ordered View Frame` API and can't use it, knowledge of `Collection`s, `Lens` creation, `Formatters`, `Set`s, and the `Database` are all required.
+
+A `View` may also have sub-`Widget`s associated with its display.
+
 ## Lens Registry
 
-The `Lens Registry` centralizes associating item types to their display template (or `Lens`).  There is little need to implement another `Lens Registry`, though the API is used by views and by the single-item focus display to choose and generate the appropriate `Lens`.  There is likely little need to be familiar with its API, it is provided by Exhibit's internal mechanics.
+The `Lens Registry` centralizes associating item types to their display template (or `Lens`) per `UI Context`.  There is little need to implement another `Lens Registry`, though the API is used by views and by the single-item focus display to choose and generate the appropriate `Lens`.  There is likely little need to be familiar with its API, it is provided by Exhibit's internal mechanics.
 
 ## Lenses
 
