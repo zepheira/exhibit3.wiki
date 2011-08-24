@@ -34,11 +34,11 @@ The `View Panel` provides UI and functions for selecting a `View`.  Internally, 
 
 ## Lens Registry
 
+The `Lens Registry` centralizes associating item types to their display template (or `Lens`).  There is little need to implement another `Lens Registry`, though the API is used by views and by the single-item focus display to choose and generate the appropriate `Lens`.  There is likely little need to be familiar with its API, it is provided by Exhibit's internal mechanics.
+
 ## Lenses
 
-## Coordinators
-
-The `Coordinator` is associated with a `UI Context` and helps tie view interaction together.  There is likely little need to implement the `Coordinator` or use its API.
+Likewise, the implementation of the `Lens` and its API are primarily internally focused.  `Lens`es are meant to be interfaced with primarily by a lens designer, developers can leave it to Exhibit's internal mechanics.
 
 ## Coders
 
@@ -49,6 +49,10 @@ The `Coordinator` is associated with a `UI Context` and helps tie view interacti
 `Formatter`s take in something from the database, perhaps a set, an item, or a value, and put out a string according to the type of value being passed in.  A `Formatter` operates within a `UI Context`, and the `UI Context` provides settings for format values and syntax.  Familiarity with `UI Context` settings is needed to format consistently and according to the author's use.
 
 Otherwise, the `Formatter`s provides two methods, `formatText` to take a value, which can have any type, and turn it into an appropriately formatted string, and `format`, which helps put the resulting string back into the DOM for display.
+
+## Coordinators
+
+The `Coordinator` is associated with a `UI Context` and helps tie view interaction together.  There is likely little need to implement the `Coordinator` or use its API.
 
 ## Widgets
  
