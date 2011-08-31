@@ -50,6 +50,10 @@ All events are triggered on the document object, but this may change.  They make
 
 `onRootItemsChanged.exhibit`
 
+## History
+
+`importReady.exhibit` is sent by a component when it can take in the current history's state for itself.  The History utility will tell each component what to import when a state change is triggered, but not every component is immediately ready.  Exhibit listens to itself for this, especially in views.
+
 ## Database
 
 All events are triggered on the document object.
