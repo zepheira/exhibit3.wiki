@@ -4,7 +4,7 @@ The following describes each major component in Exhibit and how they tie togethe
 
 ## DOM based creation
 
-Two methods for creating every component are required, either from the DOM `createFromDOM` or from JS objects `create`.  The JS object methods are a bit theoretical and are not used within Exhibit itself, but if you need to write an extension that doesn't or can't make its components DOM based, there is a way.  Do note, however, that many components use jQuery events to bind and trigger with, and jQuery requires the DOM to do so, and several components have a member variable that is its corresponding DOM Element.
+Two methods for creating every component are required, either from the DOM `createFromDOM` or from JS objects `create`.  The JS object methods are a bit theoretical and are rarely used within Exhibit itself, but if you need to write an extension that doesn't or can't make its components DOM based, there is a way.  Do note, however, that many components use jQuery events to bind and trigger with, and jQuery requires the DOM to do so, and several components have a member variable that is its corresponding DOM Element.
 
 To keep from leaking memory, all components associated with the UI also have a `dispose` method.
 
@@ -30,7 +30,7 @@ There are some helper functions, especially those in `FacetUtilities`, which hel
 
 ## View Panel
 
-The `View Panel` provides UI and functions for selecting a `View`.  Internally, it is responsible for constructing a view along with its own UI.  There is likely little need to implement the `View Panel`, and its one method of interaction is to selectView based on the index of the `View`.
+The `View Panel` provides UI and functions for selecting a `View`.  Internally, it is responsible for constructing a view along with its own UI.  There is likely little need to implement the `View Panel`, and its one method of interaction is to selectView based on the index of the `View`.  NB, the `View Panel` is the exception that does create views based on their non-DOM method; this is because the views are parsed but not instantiated in the DOM until they're ready for display.  Reparsing to create from the DOM each time would be wasteful.
 
 ## Views
 
