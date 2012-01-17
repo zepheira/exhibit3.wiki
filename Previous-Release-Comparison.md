@@ -85,7 +85,7 @@ A new component, the control panel, was added to Exhibit 3.0 to contain Exhibit-
   </tr>
   <tr>
     <td>Numeric Range</td>
-    <td>Not yet implemented</td>
+    <td>In progress</td>
   </tr>
   <tr>
     <td>Alphabetic Range</td>
