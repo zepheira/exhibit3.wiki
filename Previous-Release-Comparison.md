@@ -1,4 +1,8 @@
-The following table compares feature gaps between Exhibit 3.0 and the previous release, Exhibit 2.2.0.
+The following table compares feature gaps between Exhibit 3.0 and the previous release, Exhibit 2.2.0.  This list will be updated as gaps are addressed.
+
+Some of the features are marked as "no plans to implement" which suggests interested parties may want to develop and deploy them as Exhibit 3.0 extensions.  They are likely to be too niche to include in the core of Exhibit 3.0, but discussion is welcome.
+
+## Views
 
 <table>
 <thead>
@@ -8,9 +12,6 @@ The following table compares feature gaps between Exhibit 3.0 and the previous r
   </tr>
 </thead>
 <tbody>
-  <tr>
-    <th colspan="2">Views</th>
-  </tr>
   <tr>
     <td>Tile</td>
     <td>Fully implemented</td>
@@ -47,9 +48,19 @@ The following table compares feature gaps between Exhibit 3.0 and the previous r
     <td>Editing</td>
     <td>Hooks provided, view not yet implemented</td>
   </tr>
+</tbody>
+</table>
+
+## Facets
+
+<table>
+<thead>
   <tr>
-    <th colspan="2">Facets</th>
+   <th>Exhibit 2.2.0 feature</th>
+   <th>Exhibit 3.0 status</th>
   </tr>
+</thead>
+<tbody>
   <tr>
     <td>List</td>
     <td>Fully implemented</td>
@@ -84,3 +95,91 @@ The following table compares feature gaps between Exhibit 3.0 and the previous r
   </tr>
 </tbody>
 </table>
+
+## Exporters
+
+<table>
+<thead>
+  <tr>
+   <th>Exhibit 2.2.0 feature</th>
+   <th>Exhibit 3.0 status</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>Exhibit JSON</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>RDF/XML</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>Semantic MediaWiki</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>Tab-Separated Values</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>BibTeX</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>Facet Selection URL</td>
+    <td>Obsoleted by bookmarking system</td>
+  </tr>
+</tbody>
+</table>
+
+## Importers
+
+<table>
+<thead>
+  <tr>
+   <th>Exhibit 2.2.0 feature</th>
+   <th>Exhibit 3.0 status</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>Exhibit JSON</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>Google Spreadsheet</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>Generic JSONP Framework</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>Babel-based<sup>1</sup></td>
+    <td>Fully implemented<sup>2</sup></td>
+  </tr>
+  <tr>
+    <td>Generic JSON Framework</td>
+    <td>No plans to implement</td>
+  </tr>
+  <tr>
+    <td>Generic XML Framework</td>
+    <td>No plans to implement</td>
+  </tr>
+  <tr>
+    <td>Generic HTML Table Framework</td>
+    <td>No plans to implement<sup>3</sup></td>
+  </tr>
+  <tr>
+    <td>RDFa</td>
+    <td>No plans to implement</td>
+  </tr>
+</tbody>
+</table>
+
+(1) Babel-based importers include  BibTeX, Excel spreadsheet, Exhibit JSON, Exhibit page, JPEG, N3, RDF/XML, Tab-Separated Values).
+
+(2) While fully implemented, users must now supply a Babel installation URL to their Exhibit in order to take advantage of Babel's import web service.  NB, public Babel services formerly provided by previous SIMILE project members may not be available in the future.
+
+(3) The Exhibit 2.2.0 Generic HTML Table Framework for importing relied on an XPath content extractor built into Babel and faces the same Babel caveats for successfully running it.
