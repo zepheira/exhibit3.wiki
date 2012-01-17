@@ -6,13 +6,15 @@ Some of the features are marked as "no plans to implement" which suggests intere
 
 The expression language remains the same.
 
-The Exhibit attribute-based configuration has changed for HTML5.  A compatibility mode remains for Exhibits in XHTML files.  HTML5 does not support XML namespaces, but a new attribute mode exists.  Moving from Exhibit 2.2.0 in XHTML to Exhibit 3.0 in HTML5 requires changing all attributes named according to the `ex:` format to be prefixed with `data-ex-` instead.  In addition, all capital letters should be converted to a hyphen and lower case, e.g., `ex:itemTypes` becomes `data-ex-item-types`.  The HTML5 data attribute API treats capitalization differently when document processing and when attribute access, necessitating the change.
+The Exhibit attribute-based configuration has changed for HTML5.  A compatibility mode remains for Exhibits in XHTML files.  HTML5 does not support XML namespaces, providing a new custom attribute mode in its stead.  Moving from Exhibit 2.2.0 in XHTML to Exhibit 3.0 in HTML5 requires changing all attributes prefixed with `ex:` to be prefixed with `data-ex-` instead.  In addition, all capital letters within the attribute name should be converted to a hyphen and lower case, e.g., `ex:itemTypes` becomes `data-ex-item-types`.  The HTML5 data attribute API treats capitalization differently during document processing and when attribute access occurs, necessitating the change to hyphenation.
 
 Anything used in a `rel` attribute has changed from using the `/` character to the `-` character.  The `/` usage is deprecated; it will still work now but will not in the future.  This mostly pertains to `<link rel="exhibit-data" ...>`.
 
-In-browser JSON libraries are now used.  These implement a much stricter implementation of the JSON specification; you may need to run your existing Exhibit JSON through [JSONlint](http://jsonlint.com/) to re-qualify it for use with Exhibit 3.0.
+Updated, native browser JSON libraries are now used.  These implement a much stricter implementation of the JSON specification; you may need to run your existing Exhibit JSON through [JSONlint](http://jsonlint.com/) to re-qualify it for use with Exhibit 3.0.
 
 A new component, the control panel, was added to Exhibit 3.0 to contain Exhibit-wide widgets, like the new bookmarking widget.
+
+You no longer need a `__history__.html` file to accompany your Exhibit files.
 
 ## Views
 
