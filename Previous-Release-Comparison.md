@@ -8,6 +8,8 @@ The selector language remains the same.
 
 The Exhibit attribute-based configuration has changed for HTML5.  A compatibility mode remains for Exhibits in XHTML files.  HTML5 does not support XML namespaces, but a new attribute mode exists.  Moving from Exhibit 2.2.0 in XHTML to Exhibit 3.0 in HTML5 requires changing all attributes named according to the `ex:` format to be prefixed with `data-ex-` instead.  In addition, all capital letters should be converted to a hyphen and lower case, e.g., `ex:itemTypes` becomes `data-ex-item-types`.  The HTML5 data attribute API treats capitalization differently when document processing and when attribute access, necessitating the change.
 
+Anything used in a `rel` attribute has changed from using the `/` character to the `-` character.  The `/` usage is deprecated; it will still work now but will not in the future.  This mostly pertains to `<link rel="exhibit-data" ...>`.
+
 A new component, the control panel, was added to Exhibit 3.0 to contain Exhibit-wide widgets, like the new bookmarking widget.
 
 ## Views
