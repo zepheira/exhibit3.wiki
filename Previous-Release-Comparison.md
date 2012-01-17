@@ -2,6 +2,14 @@ The following table compares feature gaps between Exhibit 3.0 and the previous r
 
 Some of the features are marked as "no plans to implement" which suggests interested parties may want to develop and deploy them as Exhibit 3.0 extensions.  They are likely to be too niche to include in the core of Exhibit 3.0, but discussion is welcome.
 
+## General
+
+The selector language remains the same.
+
+The Exhibit attribute-based configuration has changed for HTML5.  A compatibility mode remains for Exhibits in XHTML files.  HTML5 does not support XML namespaces, but a new attribute mode exists.  Moving from Exhibit 2.2.0 in XHTML to Exhibit 3.0 in HTML5 requires changing all attributes named according to the `ex:` format to be prefixed with `data-ex-` instead.  In addition, all capital letters should be converted to a hyphen and lower case, e.g., `ex:itemTypes` becomes `data-ex-item-types`.  The HTML5 data attribute API treats capitalization differently in document processing and attribute access.
+
+A new component, the control panel, was added to Exhibit 3.0 to contain Exhibit-wide widgets, like the new bookmarking widget.
+
 ## Views
 
 <table>
@@ -235,3 +243,8 @@ Some of the features are marked as "no plans to implement" which suggests intere
 
 (1) The Legend Gradient widget does not appear to have been in reasonable working order in Exhibit 2.2.0 and may be removed from this or future releases.
 
+## Localization
+
+TBD
+
+More coming.
