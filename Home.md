@@ -6,6 +6,10 @@ Welcome to the Exhibit 3.0 Documentation wiki, providing information for Exhibit
 
 Read the [[overview|Component Overview]] to get a sense for how all of the different components tie together.  In progress.
 
+## Installation
+
+In order to develop with Exhibit 3.0, first [[install|Installation]] a checkout of the code in your development environment.
+
 ## API
 
 The [[developer API|Developer Scripted API]] for Exhibit 3.0 Scripted (the client-side only mode) is a work in progress, as is the [[event API|Scripted Event API]].
