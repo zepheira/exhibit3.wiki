@@ -180,6 +180,58 @@ Some of the features are marked as "no plans to implement" which suggests intere
 
 (1) Babel-based importers include  BibTeX, Excel spreadsheet, Exhibit JSON, Exhibit page, JPEG, N3, RDF/XML, Tab-Separated Values).
 
-(2) While fully implemented, users must now supply a Babel installation URL to their Exhibit in order to take advantage of Babel's import web service.  NB, public Babel services formerly provided by previous SIMILE project members may not be available in the future.
+(2) While fully implemented, users must now supply a Babel installation URL to their Exhibit in order to take advantage of Babel's import web service.  NB, public Babel services formerly provided by previous SIMILE project member organizations may be turned off in the future.
 
 (3) The Exhibit 2.2.0 Generic HTML Table Framework for importing relied on an XPath content extractor built into Babel and faces the same Babel caveats for successfully running it.
+
+## Widgets
+
+<table>
+<thead>
+  <tr>
+   <th>Exhibit 2.2.0 feature</th>
+   <th>Exhibit 3.0 status</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>Toolbox</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>Exhibit Logo</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>Resizable Element</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>Options</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>Collection Summary</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>Legend</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>Legend Gradient</td>
+    <td>Fully implemented, subject to removal<sup>1</sup></td>
+  </tr>
+  <tr>
+    <td>Bookmark</td>
+    <td>New to Exhibit 3.0</td>
+  </tr>
+  <tr>
+    <td>History Reset Development Tool</td>
+    <td>New to Exhibit 3.0</td>
+  </tr>
+</tbody>
+</table>
+
+(1) The Legend Gradient widget does not appear to have been in reasonable working order in Exhibit 2.2.0 and may be removed from this or future releases.
+
