@@ -41,7 +41,7 @@ $(document).trigger("delayCreation.exhibit", delayID);
 
 `delayFinished.exhibit` should be triggered after the third-party scripts have finished loading.  Exhibit listens for this in order to continue with its initialization process.  The triggering code should send the same delay identifier along as was used for the delay creation.
 
-## Initialazation
+## Initialization
 
 All events are on the document object.
 
@@ -50,6 +50,28 @@ All events are on the document object.
 `registerFacets.exhibit` is triggered to register facet types.
 
 `exhibitConfigured.exhibit` is triggered when the Exhibit instance configuration (usually from DOM) is done.  This event sends an `Exhibit._Impl` as its only argument.  Exhibit listens to itself to start initializing the bookmark and history systems.
+
+## View Panel
+
+All events are on the element associated with the view panel, retrieved with `viewPanel.getContainer()`.
+
+`onBeforeViewPanelSwitch.exhibit` _not implemented_ Fires before the view changes from the current view to the next view.
+
+`onAfterViewPanelSwitch.exhibit` _not implemented_ Fires after the view changes from the previous view to the current view.
+
+## Facets
+
+All events are on the element associated with the view panel, retrieved with `facet.getContainer()`.
+
+`onFacetValueSelected.exhibit` _not implemented_ For those facets with selectable values, fires when a value is selected.  Indicates whether just that value was selected or if it was in addition to other values.
+
+`onBeforeFacetReset.exhibit` _not implemented_ Fires before a facet's restrictions are wiped clean.
+
+`onAfterFacetReset.exhibit` _not implemented_ Fires after a facet's restrictions are wiped clean.
+
+### Text Search Facet
+
+`onTextSearchFacetSearch.exhibit` _not implemented_ Fires when the facet takes the text in its input and does a search on it.
 
 ## UI / Dialogs
 
