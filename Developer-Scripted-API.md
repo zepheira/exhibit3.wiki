@@ -4,7 +4,23 @@ This documents APIs developers can use when writing new components for Exhibit 3
 
 ## Registry
 
-The Exhibit Registry keeps track of all loaded components in a centralized place.
+The Exhibit Registry keeps track of all loaded components in a centralized place.  There are two main instances, one for static components that do not depend on Exhibit initializing, and one for initialized components that do depend on Exhibit initializing.
+
+Static:
+
+* Exporters
+* Importers
+* Localizations
+
+Initialized:
+
+* Views
+* View Panels
+* Facets
+* Control Panels
+* Coders
+
+A registry is comprised of registered components with a hash of instances of each component.  Exporters and importers are hashed according to their MIME-type, others by a unique identifying key.
 
 _in progress_
 
