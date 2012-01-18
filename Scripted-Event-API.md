@@ -87,18 +87,18 @@ All events are triggered on an `Exhibit.Collection`'s associated element, retrie
 
 All events are triggered on the document object.
 
-`onBeforeLoadingTypes.exhibit`
+`onBeforeLoadingTypes.exhibit` Paired with the next event signal, fires before and after the database processes type schema information.
 
 `onAfterLoadingTypes.exhibit`
 
-`onBeforeLoadingProperties.exhibit`
+`onBeforeLoadingProperties.exhibit` Paired with the next event signal, fires before and after the database processes property schema information.
 
 `onAfterLoadingProperties.exhibit`
 
-`onBeforeLoadingItems.exhibit`
+`onBeforeLoadingItems.exhibit` Paired with the next event signal, fires before and after the database processes the items going into the database.
 
 `onAfterLoadingItems.exhibit`
 
-`onBeforeRemovingAllStatements.exhibit`
+`onBeforeRemovingAllStatements.exhibit` Paried with the next event signal, fires before and after the database is wiped clean.
 
 `onAfterRemovingAllStatements.exhibit`
