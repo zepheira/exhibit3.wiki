@@ -42,6 +42,10 @@ Unit tests do not cover user interaction; we do not have a solution for integrat
 
 All commits are run through a [continuous integrator](https://ci.zepheira.com/job/test_exhibit3/), which will alert us to any problems with unit tests on the main branch.
 
+### Documentation
+
+We use [JSDocToolkit](https://code.google.com/p/jsdoc-toolkit/wiki/TagReference) in-code documentation to produce some of our API documents.
+
 ### More Tests
 
 We can always use more tests.  Using JSCoverage, you can see how much of the code is actually tested by our test suite and find precise lines of code that still need some testing to ascertain and maintain correctness.  With JSCoverage installed, you can run
@@ -52,4 +56,4 @@ to generate a coverage report.
 
 ## Next Steps
 
-Now that your environment is set up, you might want to get an [[overview|Component Overview]] of the way Exhibit fits together.
+Now that your environment is set up, you might want to get an [[overview|Component Overview]] of the way Exhibit fits together, or start reading either the [generated API documentation](https://ci.zepheira.com/job/test_exhibit3/javadoc/) or a [[more reader-oriented API|Developer Scripted API]], or the [[event API|Scripted Event API]].
