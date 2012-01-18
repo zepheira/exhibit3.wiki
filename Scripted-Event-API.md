@@ -60,10 +60,6 @@ All events are on the document object.
 
 A modal dialog will bind a handler to all clicks on the document.body to prevent their firing anything on any other element, unbinding when the dialog is closed.
 
-## Widget
-
-`registerGeneratedContentExport.exhibit` _tentative_ Views should listen for this and respond with a function the Export widget can call to display the generated HTML contained in the view back to the user in the export dialog.  This event sends a `Function` as its only argument; the function takes the view's export function as its argument.  The `ToolboxWidget` sends for this event, views listen for it.
-
 ## Collections
 
 All events are triggered on the document object, but this may change.  They make more sense being on the collection item.
