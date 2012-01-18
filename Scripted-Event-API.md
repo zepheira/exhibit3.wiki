@@ -16,9 +16,11 @@ All events are triggered on the document element.
 
 `localeLoaded.exhibit` is triggered after the scripts defining a locale have been loaded (e.g., all have been fetched from the network).  Likely a low usage event.  Exhibit listens to itself for this.
 
-## Pre-initialization
+## Pre-initialization / loading
 
 All events are on the document object.
+
+`loadExtensions.exhibit`
 
 `scriptsLoaded.exhibit` is triggered after `localeLoaded.exhibit` is fired, clearing the way to start running Exhibit.  Exhibit listens to itself for this.
 
@@ -28,13 +30,23 @@ All events are on the document object.
 
 `registerImporters.exhibit` is triggered during component registration to register exporters.  Add an importer by listening for this event on document.  Exhibit listens to itself for this when registering its own native exporters.
 
+`registerJSONPImporters.exhibit`
+
+`delayCreation.exhibit`
+
+`delayFinished.exhibit`
+
 ## Initialazation
 
 `registerComponents.exhibit` is triggered to register dynamic components that rely on the configuration, data, and browsing and possibly need to have state tracked in the history system.  This event sends an `Exhibit.Registry` as its only argument.  Exhibit listens to itself for this event in several places, like facets, views, etc.
 
+`registerFacets.exhibit`
+
 `exhibitConfigured.exhibit` is triggered when the Exhibit instance configuration (usually from DOM) is done.  This event sends an `Exhibit._Impl` as its only argument.  Exhibit listens to itself to start initializing the bookmark and history systems.
 
 ## UI / Dialogs
+
+`error.exhibit`
 
 `modelessCreated.exhibit` is triggered on the element by a child dialog whenever a modeless dialog is opened in the UI.  Exhibit listens to itself for this to register parent-child dialog relationships.
 
