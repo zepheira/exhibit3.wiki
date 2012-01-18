@@ -1,0 +1,55 @@
+Developers interested in working on Exhibit 3.0 Scripted can follow these directions to get their environment set up.  Authors should consult the authoring documentation.
+
+## Requirements
+
+* Any HTTP server
+* Major web browsers with web development mode tools (Internet Explorer, Google Chrome, Mozilla Firefox, Safari)
+* [Git](http://book.git-scm.com/2_installing_git.html)
+* _optional_ [GitHub account](https://github.com/signup)
+* _optional_ [Java](https://www.java.com/en/)
+* _optional_ [Ant](https://ant.apache.org/)
+* _optional_ [JSCoverage](http://siliconforks.com/jscoverage/)
+
+Depending on your operating system, you may already have an HTTP server at your disposal.  Mac OS X and many variants of Linux include one.  If you are unfamiliar with how to acquire and use one, development on Exhibit may not be for you.
+
+## Acquire Code
+
+If you are planning to contribute your work back to the project, consider getting a GitHub account so you can fork the project and issue pull requests later to fold your changes back into the main branch.  You can get the code by viewing [the project front page](https://github.com/zepheira/exhibit3) and using your preferred method of Git access to clone the main repository.  E.g., for read only access:
+
+`% git clone git://github.com/zepheira/exhibit3.git`
+
+## Serving Code
+
+From within the repository, the code that needs to be served can be found at `scripted/src/`.  Making the entire `scripted/src/` directory available from your HTTP server is sufficient.  Access your deployed Exhibit in your pages by using:
+
+```html
+<script src="http://yourserver/scripted/src/exhibit-api.js?bundle=false"></script>
+```
+
+Using the `bundle=false` parameter is highly recommended, unless you are testing the bundled mode of operation.  Use shift+reload to make sure you're loading the latest scripts in your browser.
+
+## Making Changes
+
+As you make changes to the code, make sure to test how your changes affect the project as a whole.  Use
+
+`% ant test`
+
+from the command line to run the existing unit test suite as well as lint for Javascript code style checking.  To test just one module, use:
+
+`% ant -Dmodules='[space separated list]' qunit`
+
+Unit tests do not cover user interaction; we do not have a solution for integration tests at the moment.  You may want to check various demos or your own work across browsers to make sure the full experience has not been negatively impacted by your changes.
+
+All commits are run through a [continuous integrator](https://ci.zepheira.com/job/test_exhibit3/), which will alert us to any problems with unit tests on the main branch.
+
+### More Tests
+
+We can always use more tests.  Using JSCoverage, you can see how much of the code is actually tested by our test suite and find precise lines of code that still need some testing to ascertain and maintain correctness.  With JSCoverage installed, you can run
+
+`% ant coverage`
+
+to generate a coverage report.
+
+## Next Steps
+
+Now that your environment is set up, you might want to get an [[overview|Component Overview]] of the way Exhibit fits together.
