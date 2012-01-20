@@ -1,5 +1,9 @@
 Events are the best way to hook into Exhibit.  Events are based on jQuery, so you should be loading jQuery and assuming it exists when you write code bound to the hooks.  Exhibit won't load jQuery if it's already detected in the page.
 
+# Caveat
+
+These events are somewhat experimental in nature.  This means you should be somewhat wary of committing to the mechanics outlined below and that you should also feel free to suggest ways to make it better.
+
 ## Locales 
 
 All events are triggered on the document element.
@@ -55,23 +59,29 @@ All events are on the document object.
 
 All events are on the element associated with the view panel, retrieved with `viewPanel.getContainer()`.
 
-`onBeforeViewPanelSwitch.exhibit` _not implemented_ Fires before the view changes from the current view to the next view.
+`onBeforeViewPanelSwitch.exhibit` Fires before the view changes from the current view to the next view, supplying the index of the current view as an event argument.  Because the current view and its contents will almost immediately be destroyed after this event is signalled, it is not supplied as an argument.
 
-`onAfterViewPanelSwitch.exhibit` _not implemented_ Fires after the view changes from the previous view to the current view.
+`onAfterViewPanelSwitch.exhibit` Fires after the view changes from the previous view to the current view, supplying the index of the new view and the new view as event arguments.
+
+## Views
+
+All events are on the element associated with the view, retrieved with `view.getContainer()`.
+
+`onItemShow.exhibit` _not implemented_ Fires after an item is displayed in relevant views: Tile, Tabular, and Thumbnail.  This duplicates the functionality of the `ex:onshow` attribute in a lens.
 
 ## Facets
 
-All events are on the element associated with the view panel, retrieved with `facet.getContainer()`.
+All events are on the element associated with the facet, retrieved with `facet.getContainer()`.  Note not all facets follow this model, e.g., the Text Search Facet has no notion of a facet value being selected.
 
 `onFacetValueSelected.exhibit` _not implemented_ For those facets with selectable values, fires when a value is selected.  Indicates whether just that value was selected or if it was in addition to other values.
 
-`onBeforeFacetReset.exhibit` _not implemented_ Fires before a facet's restrictions are wiped clean.
+`onBeforeFacetReset.exhibit` _not implemented_ Fires before a facet's restrictions are wiped clean, supplying an array of the current restrictions as arguments.
 
 `onAfterFacetReset.exhibit` _not implemented_ Fires after a facet's restrictions are wiped clean.
 
 ### Text Search Facet
 
-`onTextSearchFacetSearch.exhibit` _not implemented_ Fires when the facet takes the text in its input and does a search on it.
+`onTextSearchFacetSearch.exhibit` Fires before the facet takes the text in its input and does a search on it, supplying the string to search on as an argument.
 
 ## UI / Dialogs
 
