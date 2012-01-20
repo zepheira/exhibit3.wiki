@@ -22,7 +22,51 @@ Initialized:
 
 A registry is comprised of registered components with a hash of instances of each component.  Exporters and importers are hashed according to their MIME-type, others by a unique identifying key.
 
-_in progress_
+The registry supplies the following methods:
+
+* `isStatic()` returns boolean
+* `createRegistry(component)` where component is a string key returns boolean for success
+* `components()` returns an array of component keys
+* `hasRegistry(component)` returns boolean if the registry for the component exists
+* `generateIdentifier(component)` returns a repeatably unique numeral based on the size of the component registry
+* `isRegistered(component, id)` returns boolean if the instance of the component is registered
+* `register(component, id, handler)` takes the component key, the instance identifier, and the actual instance, returning boolean for success
+* `componentHandlers(component)` returns an associative array of instance identifiers and instances
+* `getKeys(component)` returns just the keys of instances for a component
+* `get(component, id)` returns the instance requested, or null if non-existent
+* `getID(id)` only applies to the static registry, returning the instance associated with the ID regardless of component
+* `unregister(component, id)` removes the instance from the registry, returning boolean for success
+
+### Example
+
+The following shows how to register a static component and an instance of the static component.
+
+```javascript
+var ExampleComponent = {
+    _registryKey: "examplecomponent";
+};
+
+$(document).bind("registerStaticComponents.exhibit", function(evt, staticRegistry) {
+    if (!staticRegistry.hasRegistry(ExampleComponent._registryKey)) {
+        staticRegistry.createRegistry(ExampleComponent._registryKey);
+        $(document).trigger("registerExampleComponents", staticRegistry);
+    }
+});
+
+var GreatExample = function() {
+    var self = this;
+    this._type = "great";
+    $(document).bind("registerExampleComponents", function(evt, staticRegistry) {
+        staticRegistry.register(ExampleComponet._registryKey, self._type, this);
+    });
+};
+
+var great = new GreatExample();
+```
+
+## Database
+
+_needs writing_
 
 ## Exporters
 
@@ -85,6 +129,8 @@ Where `loadType` is one of `get`, `jsonp`, or `babel`.  The `get` option will pe
 
 `process` should be a `function(string)` returning an object appropriate for the `Exhibit.Database.loadData` method.
 
+_needs writing_
+
 ## Facets
 
 An Exhibit Facet restricts the viewable data set to only those items matching the facet expression and those viable values.  Facets are duck-typed and should provide the following methods:
@@ -116,6 +162,8 @@ or
 * `formatList(values, count, valueType, appender)` - Takes an Exhibit.Set of values and, depending on the valueType, passes them to the appender.
 
 ## Views
+
+_needs writing_
 
 ## Coders
 
