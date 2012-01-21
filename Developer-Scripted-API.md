@@ -175,9 +175,19 @@ My.Importers.TSV = Exhibit.Exporter('text/tab-separated-values', 'get', function
 });
 ```
 
+## Views
+
+_needs writing_
+
 ## Facets
 
-An Exhibit Facet restricts the viewable data set to only those items matching the facet expression and those viable values.  Facets are duck-typed and should provide the following methods:
+An Exhibit Facet restricts the viewable data set to only those items matching the facet expression and those viable values.  A new type of facet should extend the `Exhibit.Facet` class, using `$.extend(this, new Exhibit.Facet("newtype", element, uiContext));` Review the `Exhibit.Facet` class to see what methods it provides, and note the following conventions:
+
+* `this.addSettingSpecs(NewFacet._settingSpecs);` should be called in the NewFacet constructor
+* `facet.register()` should be called in the NewFacet.create / NewFacet.createFromDOM factory methods
+* `this._dispose()` should be called in NewFacet.dispose
+
+Facets should then be duck-typed and should provide the following methods:
 
 * `create(configuration, containerElmt, uiContext)` returns Exhibit.Facet
 * `createFromDOM(configElmt, containerElmt, uiContext)` returns Exhibit.Facet
@@ -190,8 +200,6 @@ An Exhibit Facet restricts the viewable data set to only those items matching th
 * `setSelectMissing(selected)`
 * `restrict(items)` returns Exhibit.Set
 * `update(items)`
-* `onUncollapse()`
-* `initializeUI()`
 * `filter(value, label, selectOnly)`
 
 ## Formatters
@@ -204,10 +212,6 @@ A formatter takes in a specific type of value and converts it to a string form a
 or
 
 * `formatList(values, count, valueType, appender)` - Takes an Exhibit.Set of values and, depending on the valueType, passes them to the appender.
-
-## Views
-
-_needs writing_
 
 ## Coders
 
