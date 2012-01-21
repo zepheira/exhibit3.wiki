@@ -177,7 +177,25 @@ My.Importers.TSV = Exhibit.Exporter('text/tab-separated-values', 'get', function
 
 ## Views
 
-_needs writing_
+An Exhibit View visualizes the available data.  As a component, views cover a lot of territory, from collections to database to lenses and other UI-related matters.  This documentation does not cover everything; your best guide is the existing code for views.  A new type of view should extend the `Exhibit.View` class, using `$.extend(this, new Exhibit.View("newtype", element, uiContext));`  Review the `Exhibit.View` class to see what methods it provides, and note the following conventions:
+
+* `this.addSettingSpecs(NewView._settingSpecs);` should be called in the NewView constructor
+* `this.register()` should also be called in the NewView constructor
+* `this._initializeViewUI()` should be called in the NewView UI initialization routine
+* `this._dispose()` should be called in NewFacet.dispose
+* A listener on the view's collection should be added to listen for and respond to the `onItemsChanged.exhibit` signal.  Remember to unbind the listener when disposing of the view.
+
+If the view relies on some sort of list format where order matters, consider using the `Exhibit.OrderedViewFrame` helper class to supply ordering and paging.
+
+Views are disposed of the most often as the view panel switching method disposes of the previous view.  Views are not retained in the DOM at all when disposed of from a view panel.  They are re-created when they regain focus.
+
+If the view has any user modifiable options, it should provide state management methods and respond to moving through historical states.  The view should __not__ respond directly to UI modifications of view state; instead, they should pass the new state to the history system, which will then broadcast to all components that a change has occurred, including the view that just instigated the broadcast.  Registration takes care of making sure the view is tapped into such broadcasts.
+
+* `exportState(state)` will take an object and return a state object that the history system can save and that the view can re-process later if imported
+* `importState(state)` will take an object and parse it, informing its internals of new options to set
+* `stateDiffers(state)` measures if an imported state differs from the current state
+
+Once again, the best place to see how to write a view is to examine the code of existing views.
 
 ## Facets
 
