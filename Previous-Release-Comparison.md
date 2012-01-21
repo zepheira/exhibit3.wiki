@@ -89,7 +89,7 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
   </tr>
   <tr>
     <td>Numeric Range</td>
-    <td>In progress</td>
+    <td>Fully implemented</td>
   </tr>
   <tr>
     <td>Alphabetic Range</td>
