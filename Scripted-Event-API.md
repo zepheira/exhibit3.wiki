@@ -69,15 +69,17 @@ All events are triggered on the document.
 
 `onItemShow.exhibit` is triggered right before an item is displayed in any view.  This duplicates the functionality of the `ex:onshow` attribute in a lens.  The item identifier and the node (as a DOM element) are passed as arguments of the event.
 
+### Collection
+
+All events are triggered on the collection, found through an element's UI Context: `uiContext.getCollection().getElement()`.
+
+`onResetAllFilters.exhibit` is triggered when the clear all filters link is clicked.
+
 ## Facets
 
 All events are on the element associated with the facet, retrieved with `facet.getContainer()`.  Note not all facets follow this model, e.g., the Text Search Facet has no notion of a facet value being selected.
 
-`onFacetValueSelected.exhibit` _not implemented_ For those facets with selectable values, fires when a value is selected.  Indicates whether just that value was selected or if it was in addition to other values.
-
-`onBeforeFacetReset.exhibit` _not implemented_ Fires before a facet's restrictions are wiped clean, supplying an array of the current restrictions as arguments.
-
-`onAfterFacetReset.exhibit` _not implemented_ Fires after a facet's restrictions are wiped clean.
+`onBeforeFacetReset.exhibit` is triggered before a facet's restrictions are wiped clean, supplying an array of the current restrictions as arguments.
 
 ### Text Search Facet
 
