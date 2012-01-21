@@ -90,6 +90,14 @@ Interacting with data is through the database API.  Details around database crea
 * `getSubjectsInRange(predicate, min, max, inclusive, set, filter)` fills or returns the Exhibit.Set `set` with all resources with property `predicate` values that fall in the `min` to `max` range (`inclusive` a boolean for whether the extremes count as part of the range), filtering out results using the `filter` Exhibit.Set
 * `getTypeIDs(subjects)` return an Exhibit.Set of all types associated with the Exhibit.Set `set` resources
 
+## Collections
+
+_needs writing_
+
+## History
+
+_needs writing_
+
 ## Exporters
 
 An Exhibit Exporter can take the existing selection of items and write in the desired output format.  New exporters should register with a particular MIME-type and provide a label for the exporter, along with at least three methods: `wrap`, to wrap the entire output (e.g., RDF/XML needs the entire graph to be wrapped in an `RDF` tag), `wrapOne`, to wrap one item in the output (e.g., comma-separated values should end with a newline `\n`), and `exportOne`, to reformulate data associated with one item out of the database and format it (e.g., tab-separated values being queried and placed in the correct tab-separated order).
