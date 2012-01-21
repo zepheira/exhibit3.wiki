@@ -90,7 +90,7 @@ Exhibit.Exporter(key, label, wrap, wrapOne, exportOne, [exportMany])
 
 `exportMany`, if provided, should be a `function(set, database, [extra])` taking an Exhibit.Set of identifiers, their containing database, and any extra arguments in an array returning the entire properly formatted content.
 
-The constructor automatically registers the exporter with the Exhibit Registry.
+The constructor automatically registers the exporter with the Exhibit static registry.
 
 ### Example
 
@@ -124,12 +124,34 @@ An Exhibit Importer processes data and passes back an object appropriate for loa
 ```
 Exhibit.Importer(mimeType, loadType, process)
 ```
+`mimeType` is the type or types of file the importer can handle.  Use an array if more than one type.  When using the JSONP framework, MIME-type is a bit of a misnomer; JSONP is generally handled by specifying a handler for the site as opposed to the type of data, so any unique identifier, not a MIME-type, should be used.
 
-Where `loadType` is one of `get`, `jsonp`, or `babel`.  The `get` option will perform a basic XHR GET for a plain text document.
+`loadType` is one of `get`, `jsonp`, or `babel`.  The `get` option will perform a basic XHR GET for a plain text document.  The `jsonp` option will use the JSONP framework and the handler specified in the page.  The `babel` option uses the Exhibit `babel` option to request a translation from the given MIME-type to Exhibit JSON.
 
 `process` should be a `function(string)` returning an object appropriate for the `Exhibit.Database.loadData` method.
 
-_needs writing_
+The constructor automatically registers the exporter with the Exhibit Registry.
+
+### Example
+
+```javascript
+// Dummy implementation ignores quotation mark considerations; do not actually use this
+My.Importers.TSV = Exhibit.Exporter('text/tab-separated-values', 'get', function(str) {
+    var props, items, lines, line, item, vals, i;
+    items = [];
+    lines = str.split("\n");
+    props = lines.shift().split("\t");
+    for (line in lines) {
+        item = {};
+        vals = line.split("\t");
+        for (i = 0; i < props.length; i++) {
+             item[props[i]] = vals[i];
+        }
+        items.push(item);
+    }
+    return { "items": items };
+});
+```
 
 ## Facets
 
