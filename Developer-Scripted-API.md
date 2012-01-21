@@ -197,6 +197,8 @@ If the view has any user modifiable options, it should provide state management 
 
 Once again, the best place to see how to write a view is to examine the code of existing views.
 
+_We are very interested in making the view development process more simple for other developers.  Please let us know if there's something in the form of an API that we can do to improve the picture._
+
 ## Facets
 
 An Exhibit Facet restricts the viewable data set to only those items matching the facet expression and those viable values.  A new type of facet should extend the `Exhibit.Facet` class, using `$.extend(this, new Exhibit.Facet("newtype", element, uiContext));` Review the `Exhibit.Facet` class to see what methods it provides, and note the following conventions:
@@ -219,6 +221,8 @@ Facets should then be duck-typed and should provide the following methods:
 * `restrict(items)` returns Exhibit.Set
 * `update(items)`
 * `filter(value, label, selectOnly)`
+
+_We are very interested in making the facet development process more simple for other developers.  Please let us know if there's something in the form of an API that we can do to improve the picture._
 
 ## Formatters
 
