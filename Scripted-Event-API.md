@@ -65,9 +65,9 @@ All events are on the element associated with the view panel, retrieved with `vi
 
 ## Views
 
-All events are on the element associated with the view, retrieved with `view.getContainer()`.
+All events are triggered on the document.
 
-`onItemShow.exhibit` _not implemented_ Fires after an item is displayed in relevant views: Tile, Tabular, and Thumbnail.  This duplicates the functionality of the `ex:onshow` attribute in a lens.
+`onItemShow.exhibit` is triggered right before an item is displayed in any view.  This duplicates the functionality of the `ex:onshow` attribute in a lens.  The item identifier and the node (as a DOM element) are passed as arguments of the event.
 
 ## Facets
 
