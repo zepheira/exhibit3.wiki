@@ -66,7 +66,29 @@ var great = new GreatExample();
 
 ## Database
 
-_needs writing_
+Interacting with data is through the database API.  Details around database creation and modification are elided here; working with data selection mechanisms is primarily how developers will interact with the database.  Not all methods are described here, see the generated documentation or code for less commonly used methods.
+
+### General
+
+* `containsItem(id)` returns boolean if the database contains the item identified by `id`
+* `getAllItems()` returns all items as an Exhibit.Set()
+* `getAllItemsCount()` returns the number of items in the database
+* `getType(id)` returns an Exhibit.Database.Type identified by `id` or null if none
+* `getAllProperties()` returns all properties as an array
+* `getProperty(id)` returns an Exhibit.Database.Property identified by `id` or null if none
+
+### Selection
+
+* `getObjects(subject, predicate, set, filter)` fills the Exhibit.Set `set` with all objects of statements that match the `subject` and `predicate`, filtering out results using the `filter` Exhibit.Set
+* `getObjectsUnion(subjects, predicate, set, filter)` same as above, except `subjects` is an Exhibit.Set of several subjects to query against
+* `getSubjects(object, predicate, set, filter)` fills the Exhibit.Set `set` with all subjects of statements that match the `predicate` and `object`, filtering out results using the `filter` Exhibit.Set
+* `getSubjectsUnion(objects, predicate, set, filter)` same as above, except `objects` is an Exhibit.Set of several objects to query against
+* `getObject(subject, predicate)` returns one (and only one) object of a statement matching the `subject` and `predicate`
+* `getSubject(object, predicate)` returns one (and only one) subject of a statement matching the `object` and `predicate`
+* `getForwardProperties(subject)` returns an array of properties for statements that share the `subject`
+* `getBackwardProperties(object)` returns an array of properties for statements that share the `object`
+* `getSubjectsInRange(predicate, min, max, inclusive, set, filter)` fills or returns the Exhibit.Set `set` with all resources with property `predicate` values that fall in the `min` to `max` range (`inclusive` a boolean for whether the extremes count as part of the range), filtering out results using the `filter` Exhibit.Set
+* `getTypeIDs(subjects)` return an Exhibit.Set of all types associated with the Exhibit.Set `set` resources
 
 ## Exporters
 
