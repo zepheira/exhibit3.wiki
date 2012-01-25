@@ -24,4 +24,8 @@ We do not currently have any RTL languages; if you intend to contribute one, ple
 
 ## Using the system
 
-TBD
+_in progress_
+
+The localization system uses [[sprintf|http://www.diveintojavascript.com/projects/javascript-sprintf]] heavily to allow argument reordering depending on the language.  See the usage manual for writing sprintf friendly strings.
+
+Some legacy keys currently correlate to non-String values.  Do not introduce new instances, these should be replaced or backed out except for very special cases.
