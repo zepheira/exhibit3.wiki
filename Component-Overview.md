@@ -65,3 +65,7 @@ The `Coordinator` is associated with a `UI Context` and helps tie view interacti
 ## Widgets
  
 `Widget`s are a miscellaneous category having little in common other than placing something in or modifying the UI.  They may be associated with a `Collection`, like the Collection Summary Widget, or they may not have anything to do with data at all, like the Logo Widget.  All of the UI generation, interaction, and any functional heavy lifting will be the responsibility of the `Widget`, though there are UI helpers and probably functional helpers available depending on its use.
+
+## Locales
+
+A `Locale` is composed of translated text, date representations, numeric standards, etc. associated with a particular written language.  Exhibit uses the English locale by default but, thanks to the generous contributions of volunteers, also has several other localizations available.  Contributions of new translations and language norms are encouraged and welcome.
