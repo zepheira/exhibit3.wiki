@@ -8,6 +8,8 @@ To add a locale, look in `scripted/src/locales/` and create a directory matching
 
 Copy over `scripted/src/locales/en/locale.js` to your new directory and start translating.
 
+Consider any key named with ".error." in it optional.  They are debugging messages mostly useful to developers looking for problems, and the UI will never display them to those browsing an Exhibit.  You can leave any key either out of the translation or with an explicit value of `undefined` to indicate you don't have a translation for it.  The latter is preferred so others will know which keys still need translating.
+
 Add it to `scripted/src/locales/manifest.js`:
 
 ```javascript
