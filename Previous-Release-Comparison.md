@@ -251,6 +251,45 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
 
 ## Localization
 
-TBD
+The localization system has changed significantly.  All locales require a new key-value set to work.  Assistance with fleshing out strings that were not in the system before would be appreciated, though the new system will fall back to English if a particular key is missing.
+
+<table>
+<thead>
+  <tr>
+   <th>Exhibit 2.2.0 locale</th>
+   <th>Exhibit 3.0 status</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>English (en)</td>
+    <td>Fully implemented</td>
+  </tr>
+  <tr>
+    <td>French (fr)</td>
+    <td>In progress</td>
+  </tr>
+  <tr>
+    <td>German (de)</td>
+    <td>Not yet implemented</td>
+  </tr>
+  <tr>
+    <td>Spanish (es)</td>
+    <td>Not yet implemented</td>
+  </tr>
+  <tr>
+    <td>Dutch (nl)</td>
+    <td>Not yet implemented</td>
+  </tr>
+  <tr>
+    <td>Norwegian (no)</td>
+    <td>Not yet implemented</td>
+  </tr>
+  <tr>
+    <td>Swedish (sv)</td>
+    <td>Not yet implemented</td>
+  </tr>
+</tbody>
+</table>
 
 More coming.
