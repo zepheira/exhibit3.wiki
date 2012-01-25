@@ -42,6 +42,22 @@ Unit tests do not cover user interaction; we do not have a solution for integrat
 
 All commits are run through a [continuous integrator](https://ci.zepheira.com/job/test_exhibit3/), which will alert us to any problems with unit tests on the main branch.
 
+### Localization
+
+Note that no displayed communications should reside in scripts.  All strings should be given a key and placed in the English localization file, which is the canonical set of keys.  Do not add a new key to a different locale without having also added it to the English locale.  Use `Exhibit._` to place the string, e.g.,
+
+```javascript
+// in locale file
+...
+"%category.newKey": "Hello, %1$s!",
+...
+
+// in any script
+alert(Exhibit._("%category.newKey", "World"));
+```
+
+There's more on [[Localization]] if you're interested in the system and/or contributing a locale.
+
 ### Documentation
 
 We use [JSDocToolkit](https://code.google.com/p/jsdoc-toolkit/wiki/TagReference) in-code documentation to produce some of our API documents.
