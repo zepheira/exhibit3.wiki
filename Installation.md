@@ -6,8 +6,8 @@ Developers interested in working on Exhibit 3.0 Scripted can follow these direct
 * Major web browsers with web development mode tools (Internet Explorer, Google Chrome, Mozilla Firefox, Safari)
 * [Git](http://book.git-scm.com/2_installing_git.html)
 * _optional_ [GitHub account](https://github.com/signup)
-* _optional_ [Java](https://www.java.com/en/)
-* _optional_ [Ant](https://ant.apache.org/)
+* [Java](https://www.java.com/en/)
+* [Ant](https://ant.apache.org/)
 * _optional_ [JSCoverage](http://siliconforks.com/jscoverage/)
 
 Depending on your operating system, you may already have an HTTP server at your disposal.  Mac OS X and many variants of Linux include one.  If you are unfamiliar with how to acquire and use one, development on Exhibit may not be for you.
@@ -20,17 +20,22 @@ If you are planning to contribute your work back to the project, consider gettin
 
 ## Serving Code
 
-From within the repository, the code that needs to be served can be found at `scripted/src/`.  Making the entire `scripted/src/` directory available from your HTTP server is sufficient.  Access your deployed Exhibit in your pages by using:
+The code that can be readily deployed to a web server must first be generated.  Using Ant, run:
+
+`% cd scripted`
+`% ant dist`
+
+If successful, the directory can be found at `scripted/dist/`.  Making the entire `scripted/dist/` directory available from your HTTP server is sufficient.  Access your deployed Exhibit in your pages by using:
 
 ```html
-<script src="http://yourserver/scripted/src/exhibit-api.js?bundle=false"></script>
+<script src="http://yourserver/scripted/dist/exhibit-api.js?bundle=false"></script>
 ```
 
 Using the `bundle=false` parameter is highly recommended, unless you are testing the bundled mode of operation.  Use shift+reload to make sure you're loading the latest scripts in your browser.
 
 ## Making Changes
 
-As you make changes to the code, make sure to test how your changes affect the project as a whole.  Use
+You'll be working in the `scripted` directory.  As you make changes to the code, make sure to test how your changes affect the project as a whole.  Use
 
 `% ant test`
 
