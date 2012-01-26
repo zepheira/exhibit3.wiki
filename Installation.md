@@ -77,6 +77,14 @@ We can always use more tests.  Using JSCoverage, you can see how much of the cod
 
 to generate a coverage report.
 
+### Bundling
+
+You can bundle an extension with
+
+`% ant -Dextension=time extension-bundle`
+
+Be sure to add production ready extensions to `scripted/build.xml` in the target `bundle-all`.
+
 ## Next Steps
 
 Now that your environment is set up, you might want to get an [[overview|Component Overview]] of the way Exhibit fits together, or start reading either the [generated API documentation](https://ci.zepheira.com/job/test_exhibit3/javadoc/) or a [[more reader-oriented API|Developer Scripted API]], or the [[event API|Scripted Event API]].
