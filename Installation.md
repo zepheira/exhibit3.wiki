@@ -22,8 +22,10 @@ If you are planning to contribute your work back to the project, consider gettin
 
 The code that can be readily deployed to a web server must first be generated.  Using Ant, run:
 
-`% cd scripted`
-`% ant dist`
+```
+% cd scripted
+% ant dist
+```
 
 If successful, the directory can be found at `scripted/dist/`.  Making the entire `scripted/dist/` directory available from your HTTP server is sufficient.  Access your deployed Exhibit in your pages by using:
 
