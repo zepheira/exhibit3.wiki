@@ -251,7 +251,7 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
 
 ## Localization
 
-The localization system has changed significantly.  All locales require a new key-value set to work.  Assistance with fleshing out strings that were not in the system before would be appreciated, though the new system will fall back to English if a particular key is missing.
+The localization system has changed significantly.  All locales require a new key-value set to work.  While all localizations have been converted to the new system, some new keys were introduced that could use some translation, and some of the old keys were never properly translated before.  While those cases will still display in English, please let us know if you can help provide a translation.
 
 <table>
 <thead>
@@ -267,27 +267,27 @@ The localization system has changed significantly.  All locales require a new ke
   </tr>
   <tr>
     <td>French (fr)</td>
-    <td>In progress</td>
+    <td>Fully converted</td>
   </tr>
   <tr>
     <td>German (de)</td>
-    <td>Not yet implemented</td>
+    <td>Fully converted</td>
   </tr>
   <tr>
     <td>Spanish (es)</td>
-    <td>Not yet implemented</td>
+    <td>Fully converted</td>
   </tr>
   <tr>
     <td>Dutch (nl)</td>
-    <td>Not yet implemented</td>
+    <td>Fully converted</td>
   </tr>
   <tr>
     <td>Norwegian (no)</td>
-    <td>Not yet implemented</td>
+    <td>Fully converted</td>
   </tr>
   <tr>
     <td>Swedish (sv)</td>
-    <td>Not yet implemented</td>
+    <td>Fully converted</td>
   </tr>
 </tbody>
 </table>
