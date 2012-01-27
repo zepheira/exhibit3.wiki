@@ -234,7 +234,7 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
   </tr>
   <tr>
     <td>Legend Gradient</td>
-    <td>Fully implemented, subject to removal<sup>1</sup></td>
+    <td>Removed <sup>1</sup></td>
   </tr>
   <tr>
     <td>Bookmark</td>
@@ -247,7 +247,7 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
 </tbody>
 </table>
 
-(1) The Legend Gradient widget does not appear to have been in reasonable working order in Exhibit 2.2.0 and may be removed from this or future releases.
+(1) The Legend Gradient widget does not appear to have been in reasonable working order in Exhibit 2.2.0 and was removed.
 
 ## Localization
 
