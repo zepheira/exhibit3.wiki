@@ -192,7 +192,7 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
 </tbody>
 </table>
 
-(1) Babel-based importers include  BibTeX, Excel spreadsheet, Exhibit JSON, Exhibit page, JPEG, N3, RDF/XML, Tab-Separated Values).
+(1) Babel-based importers include  BibTeX, Excel spreadsheet, Exhibit JSON, Exhibit page, JPEG, N3, RDF/XML, Tab-Separated Values.
 
 (2) While fully implemented, users must now supply a Babel installation URL to their Exhibit in order to take advantage of Babel's import web service.  NB, public Babel services formerly provided by previous SIMILE project member organizations may be turned off in the future.
 
