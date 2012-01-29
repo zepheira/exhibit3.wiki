@@ -20,7 +20,7 @@ If you are planning to contribute your work back to the project, consider gettin
 
 ## Serving Code
 
-The code that can be readily deployed to a web server must first be generated.  Using Ant, run:
+The code that can be readily deployed to a web server must first be generated.  Run:
 
 ```
 % cd scripted
@@ -33,7 +33,7 @@ If successful, the directory can be found at `scripted/dist/`.  Making the entir
 <script src="http://yourserver/scripted/dist/exhibit-api.js?bundle=false"></script>
 ```
 
-Using the `bundle=false` parameter is highly recommended, unless you are testing the bundled mode of operation.  Use shift+reload to make sure you're loading the latest scripts in your browser.
+Using the `bundle=false` parameter is highly recommended for development, unless you are testing the bundled mode of operation.  Use shift+reload to make sure you're loading the latest scripts in your browser.
 
 ## Making Changes
 
