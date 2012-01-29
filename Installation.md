@@ -20,7 +20,7 @@ If you are planning to contribute your work back to the project, consider gettin
 
 ## Serving Code
 
-The code that can be readily deployed to a web server must first be generated.  Run:
+The code that can be readily deployed to a web server must first be assembled.  Run:
 
 ```
 % cd scripted
