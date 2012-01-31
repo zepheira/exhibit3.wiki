@@ -44,7 +44,7 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
   </tr>
   <tr>
     <td>Map Extension</td>
-    <td>Not yet implemented</td>
+    <td>In progress</td>
   </tr>
   <tr>
     <td>Chart Extension</td>
@@ -93,11 +93,11 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
   </tr>
   <tr>
     <td>Alphabetic Range</td>
-    <td>In progress</td>
+    <td>Fully implemented</td>
   </tr>
   <tr>
     <td>Hierarchical</td>
-    <td>Not yet implemented</td>
+    <td>In progress</td>
   </tr>
   <tr>
     <td>Slider</td>
