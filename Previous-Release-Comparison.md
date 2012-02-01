@@ -187,7 +187,7 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
   </tr>
   <tr>
     <td>RDFa</td>
-    <td>No plans to implement</td>
+    <td>No plans to implement<sup>4</sup></td>
   </tr>
 </tbody>
 </table>
@@ -197,6 +197,8 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
 (2) While fully implemented, users must now supply a Babel installation URL to their Exhibit in order to take advantage of Babel's import web service.  NB, public Babel services formerly provided by previous SIMILE project member organizations may be turned off in the future.
 
 (3) The Exhibit 2.2.0 Generic HTML Table Framework for importing relied on an XPath content extractor built into Babel and faces the same Babel caveats for successfully running it.
+
+(4) The RDFa importer loaded an externally hosted script from within itself.  This qualifies it for being an extension instead.
 
 ## Widgets
 
