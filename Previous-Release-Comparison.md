@@ -10,7 +10,7 @@ The Exhibit attribute-based configuration has changed for HTML5.  A compatibilit
 
 Anything used in a `rel` attribute has changed from using the `/` character to the `-` character.  The `/` usage is deprecated; it will still work now but will not in the future.  This mostly pertains to `<link rel="exhibit-data" ...>`.
 
-Updated, native browser JSON libraries are now used.  These implement a much stricter implementation of the JSON specification; you may need to run your existing Exhibit JSON through [JSONlint](http://jsonlint.com/) to re-qualify it for use with Exhibit 3.0.
+Updated, native browser JSON libraries are now used.  These implement a much stricter implementation of the JSON specification.  A one off extension to [upgrade JSON](https://github.com/zepheira/exhibit3/issues/37) was added to the selection of Exhibit extensions.  Otherwise, you may need to run your existing Exhibit JSON through [JSONlint](http://jsonlint.com/) to re-qualify it for use with Exhibit 3.0.
 
 A new component, the control panel, was added to Exhibit 3.0 to contain Exhibit-wide widgets, like the new bookmarking widget.
 
