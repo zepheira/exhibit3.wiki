@@ -97,11 +97,11 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
   </tr>
   <tr>
     <td>Hierarchical</td>
-    <td>In progress</td>
+    <td>Fully implemented</td>
   </tr>
   <tr>
     <td>Slider</td>
-    <td>Not yet implemented</td>
+    <td>See below<sup>1</sup></td>
   </tr>
   <tr>
     <td>Image</td>
@@ -109,6 +109,8 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
   </tr>
 </tbody>
 </table>
+
+(1) The Slider Facet can probably be better implemented using new elements available in HTML 5.  The pre-HTML 5 version may be made available as a backwards compatibility headed towards deprecation.  This will not take place during the initial phases of Exhibit 3.0 development.
 
 ## Exporters
 
