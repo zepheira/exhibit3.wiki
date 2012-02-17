@@ -14,6 +14,8 @@ In order to develop with Exhibit 3.0, first [[install|Installation]] a checkout 
 
 The [[developer API|Developer Scripted API]] for Exhibit 3.0 Scripted (the client-side only mode) is a work in progress, as is the [[event API|Scripted Event API]].
 
+The [[extensions API|Extensions API]] is not implemented but contains ideas on what an API to ease the lives of extension authors might look like.
+
 ## Missing features
 
 As development progresses, the [[feature gap|Previous Release Comparison]] between Exhibit 2.2.0 and Exhibit 3.0 should get smaller.  If you're thinking about moving to the Exhibit 3.0 Scripted code, consider what may not be available to you immediately.
