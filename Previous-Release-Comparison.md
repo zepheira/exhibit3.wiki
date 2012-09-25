@@ -12,6 +12,8 @@ Anything used in a `rel` attribute has changed from using the `/` character to t
 
 Updated, native browser JSON libraries are now used.  These implement a much stricter implementation of the JSON specification.  A one off extension to [upgrade JSON](https://github.com/zepheira/exhibit3/issues/37) was added to the selection of Exhibit extensions.  Otherwise, you may need to run your existing Exhibit JSON through [JSONlint](http://jsonlint.com/) to re-qualify it for use with Exhibit 3.0.
 
+Loading extensions should now be done using a `<link>` element instead of a `<script>` to allow Exhibit to load them in the right order.  For example, loading maps should be done with `<link rel="exhibit-extension" href="path/to/map/map-extension.js">`.
+
 A new component, the control panel, was added to Exhibit 3.0 to contain Exhibit-wide widgets, like the new bookmarking widget.
 
 You no longer need a `__history__.html` file to accompany your Exhibit files.
