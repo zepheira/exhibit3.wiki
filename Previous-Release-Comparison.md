@@ -67,9 +67,9 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
 </tbody>
 </table>
 
-(1) The Map Extension no longer incorporates the OpenLayers or VirtualEarth, now Bing Maps, providers.  Interested parties should be able to review the Google Maps v2 and v3 provider scripts to see how to include a mapping provider.
+(1) The Map Extension no longer incorporates the OpenLayers or VirtualEarth, now Bing Maps, providers.  Interested parties should be able to review the Google Maps v2 and v3 provider scripts to see how to include a mapping provider.  Consider using MapQuest as a default tile service for OpenLayers.
 
-(2) The Map Extension is designed to minimize dependence on the [SIMILE Painter](http://simile.mit.edu/repository/painter/trunk/) map [icon-generating service](http://service.simile-widgets.org/painter/).  However, using icons that would load images from a host remote to the page using Exhibit will require using Painter due to browser security.  The only case this isn't true is if the image host allows CORS requests from your host.  For instance, if you were aiming to load images from Wikipedia into the map icons on your personally hosted Exhibit of architecture, you must either download and host the building images next to your Exhibit or settle for relying on the Painter service.
+(2) The Map Extension is designed to minimize dependence on the [SIMILE Painter](http://simile.mit.edu/repository/painter/trunk/) map [icon-generating service](http://service.simile-widgets.org/painter/).  However, using icons that would load images from a host remote to the page using Exhibit will require using Painter due to browser security.  For instance, if you were aiming to load images from Wikipedia into the map icons on your personally hosted Exhibit of architecture, you must either download and host the building images next to your Exhibit or settle for relying on the Painter service.  (The only case this isn't true is if the image host allows [CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) requests from your host, but due to the way this fails if CORS is disallowed, it hasn't been integrated.)
 
 ## Facets
 
