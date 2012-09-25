@@ -46,7 +46,7 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
   </tr>
   <tr>
     <td>Map Extension</td>
-    <td>In progress</td>
+    <td>Partially implemented<sup>1,2</sup></td>
   </tr>
   <tr>
     <td>Chart Extension</td>
@@ -66,6 +66,10 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
   </tr>
 </tbody>
 </table>
+
+(1) The Map Extension no longer incorporates the OpenLayers or VirtualEarth, now Bing Maps, providers.  Interested parties should be able to review the Google Maps v2 and v3 provider scripts to see how to include a mapping provider.
+
+(2) The Map Extension is designed to minimize dependence on the [SIMILE Painter](http://simile.mit.edu/repository/painter/trunk/) map [icon-generating service](http://service.simile-widgets.org/painter/).  However, using icons that would load images from a host remote to the page using Exhibit will require using Painter due to browser security.  The only case this isn't true is if the image host allows CORS requests from your host.  For instance, if you were aiming to load images from Wikipedia into the map icons on your personally hosted Exhibit of architecture, you must either download and host the building images next to your Exhibit or settle for relying on the Painter service.
 
 ## Facets
 
@@ -240,7 +244,7 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
   </tr>
   <tr>
     <td>Legend Gradient</td>
-    <td>Removed <sup>1</sup></td>
+    <td>Fully implemented <sup>1</sup></td>
   </tr>
   <tr>
     <td>Bookmark</td>
@@ -253,7 +257,7 @@ You no longer need a `__history__.html` file to accompany your Exhibit files.
 </tbody>
 </table>
 
-(1) The Legend Gradient widget does not appear to have been in reasonable working order in Exhibit 2.2.0 and was removed.
+(1) NB to developers, the Legend Gradient widget should be rewritten.
 
 ## Localization
 
