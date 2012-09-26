@@ -30,6 +30,8 @@ All events are on the document object.
 
 `registerStaticComponents.exhibit` is triggered to register importers, exporters, and localization (_so far_) with the system.  Any type of component that does not receive user interaction and essentially does not change regardless of data or browsing session can be loaded as a static component.  This event sends an `Exhibit.Registry` as its only argument.  Exhibit listens to itself for this to start registering static components.
 
+`staticComponentsRegistered.exhibit` is triggered after the above event is triggered under the assumption that all static components will have finished their registration quickly.  This may not be a correct assumption and should possibly be explored further; however, it is currently the case that all Exhibit core registrations are doing no more than informing the registry of their existence.  Exhibit listens to itself for this to start creating an exhibit.
+
 `registerExporters.exhibit` is triggered during component registration to register exporters.  Add an exporter by listening for this event on document.  Exhibit listens to itself for this when registering its own native exporters.
 
 `registerImporters.exhibit` is triggered during component registration to register importers.  Add an importer by listening for this event on document.  Exhibit listens to itself for this when registering its own native exporters.
@@ -52,6 +54,8 @@ All events are on the document object.
 `registerComponents.exhibit` is triggered to register dynamic components that rely on the configuration, data, and browsing and possibly need to have state tracked in the history system.  This event sends an `Exhibit.Registry` as its only argument.  Exhibit listens to itself for this event in several places, like facets, views, etc.
 
 `registerFacets.exhibit` is triggered to register facet types.
+
+`dataload.exhibit` is triggered after the database has been populated with linked data sources but before Exhibit begins to create an instance of itself.  This takes the place of the `ex:ondataload` attribute on the `body`, the semantics of which were to completely replace instance creation when autoCreate was enabled.  Instead, listening for and triggering off this event will run code in conjunction with instance creation.  Exhibit listens to itself for this event to begin instance creation.
 
 `exhibitConfigured.exhibit` is triggered when the Exhibit instance configuration (usually from DOM) is done.  This event sends an `Exhibit._Impl` as its only argument.  Exhibit listens to itself to start initializing the bookmark and history systems.
 
